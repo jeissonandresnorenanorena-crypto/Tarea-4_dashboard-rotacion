@@ -4,9 +4,9 @@ Este proyecto presenta, para un público no técnico, el análisis exploratorio 
 
 Usa el conjunto de datos IBM HR Analytics Employee Attrition & Performance (Kaggle), con 1.470 empleados ficticios y 35 variables. Se eligió porque la rotación genera costos reales de selección y capacitación.
 
-**Dashboard publicado:** PEGAR_URL_STREAMLIT
+**Dashboard publicado:** https://rotacion-personal.streamlit.app
 
-![Captura del dashboard](captura.png)
+![Captura del dashboard](Captura.PNG)
 
 ## Hallazgos principales
 - El 16,1 % de los empleados dejó la empresa.
@@ -15,8 +15,9 @@ Usa el conjunto de datos IBM HR Analytics Employee Attrition & Performance (Kagg
 - La experiencia total se asocia con el salario (r = 0,77), sin demostrar causa.
 
 ## Ejecución local
-1. `git clone PEGAR_URL_GITHUB` y entra en la carpeta.
-2. `pip install -r requirements.txt`
-3. `streamlit run app.py`
+1. `git clone https://github.com/jeissonandresnorenanorena-crypto/Tarea-4_dashboard-rotacion.git`
+2. `cd Tarea-4_dashboard-rotacion`
+3. `pip install -r requirements.txt`
+4. `streamlit run app.py`
 
 Jeisson Andres Noreña Noreña. Programación para el análisis de datos (203008069), UNAD. Diciembre de 2026.
