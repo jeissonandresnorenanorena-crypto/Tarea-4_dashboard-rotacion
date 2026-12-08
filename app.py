@@ -78,9 +78,11 @@ t1, t2, t3, t4 = st.tabs(["Exploración de datos", "Visualizaciones",
 
 with t1:
     c = st.columns(4)
-    c[0].metric("Empleados", f"{len(f):,}")
-    c[1].metric("Se fueron", f"{(f['Attrition'] == 'Yes').mean():.1%}")
-    c[2].metric("Salario promedio (USD)", f"{f['MonthlyIncome'].mean():,.0f}")
+    c[0].metric("Empleados", f"{len(f):,}", help="Personas que cumplen con los filtros elegidos.")
+    c[1].metric("Se fueron", f"{(f['Attrition'] == 'Yes').mean():.1%}",
+                help="Porcentaje de empleados que dejaron la empresa.")
+    c[2].metric("Salario promedio (USD)", f"{f['MonthlyIncome'].mean():,.0f}",
+                help="Salario mensual promedio de los empleados filtrados.")
     c[3].metric("Desviación estándar (USD)", f"{f['MonthlyIncome'].std():,.0f}" if len(f) > 1 else "-",
                 help="Qué tanto se alejan los salarios del promedio.")
     st.dataframe(f[["Age", "Department", "JobRole", "MonthlyIncome", "TotalWorkingYears",
@@ -89,6 +91,18 @@ with t1:
         "MonthlyIncome": "Salario mensual", "TotalWorkingYears": "Años de experiencia",
         "YearsAtCompany": "Años en la empresa", "DistanceFromHome": "Distancia a casa"}),
         hide_index=True)
+    st.download_button("Descargar estos datos (CSV)", f.to_csv(index=False).encode("utf-8"),
+                       "empleados_filtrados.csv", "text/csv")
+    st.subheader("Resumen por área")
+    resumen = f.groupby("Department").agg(
+        Empleados=("Age", "size"),
+        Se_fueron=("Attrition", lambda s: (s == "Yes").mean()),
+        Salario_promedio=("MonthlyIncome", "mean")).reset_index()
+    resumen["Se_fueron"] = (resumen["Se_fueron"] * 100).round(1).astype(str) + " %"
+    resumen["Salario_promedio"] = resumen["Salario_promedio"].round(0).astype(int)
+    st.dataframe(resumen.rename(columns={"Department": "Área", "Se_fueron": "Se fueron",
+                                         "Salario_promedio": "Salario promedio (USD)"}),
+                 hide_index=True)
 
 with t2:
     a, b = st.columns(2)
@@ -98,8 +112,10 @@ with t2:
         sns.barplot(x=conteo.values, y=conteo.index, color=COLORES["Se quedó"], ax=ax)
         ax.set(title="Empleados por cargo", xlabel="Personas", ylabel="")
         mostrar(fig)
+        st.caption("Las barras más largas son los cargos con más personas.")
     with b:
         grafico_proporcion(f)
+        st.caption("Muestra qué parte de los empleados filtrados se fue de la empresa.")
     fig, ax = plt.subplots(figsize=(9, 4))
     sns.violinplot(data=f, x="Edad", y="MonthlyIncome", order=GRUPOS,
                    color="#8FB8DE", cut=0, inner="quart", ax=ax)
@@ -108,6 +124,15 @@ with t2:
     mostrar(fig)
     st.caption("Donde la figura es más ancha hay más personas con ese salario.")
     grafico_salario(f)
+    st.caption("Compara el salario promedio de quienes se quedaron y de quienes se fueron, en cada área.")
+    fig, ax = plt.subplots(figsize=(9, 4))
+    sns.scatterplot(data=f, x="TotalWorkingYears", y="MonthlyIncome", hue="Situación",
+                    palette=COLORES, alpha=0.6, ax=ax)
+    ax.set(title="Experiencia y salario", xlabel="Años de experiencia", ylabel="USD al mes")
+    sns.move_legend(ax, "upper left", bbox_to_anchor=(1, 1), title="Situación")
+    mostrar(fig)
+    st.caption("Cada punto es una persona. Si los puntos suben hacia la derecha, "
+               "más experiencia suele ir con mayor salario.")
 
 with t3:
     se_fue = f.loc[f["Attrition"] == "Yes", "MonthlyIncome"]
@@ -124,6 +149,11 @@ with t3:
             st.success("Es muy poco probable que una diferencia así aparezca por casualidad.")
         else:
             st.info("Con estos filtros no podemos descartar que la diferencia sea casualidad.")
+        with st.expander("Detalle técnico (para quien lo necesite)"):
+            st.write(f"Prueba t de Welch para dos grupos independientes. "
+                     f"Valor p = {p:.4g}. Si es menor que 0,05 se considera que la "
+                     f"diferencia no se debe al azar. Quedaron: {len(quedo)} personas; "
+                     f"se fueron: {len(se_fue)}.")
     st.write("Con todos los empleados, quienes se fueron ganaban en promedio unos "
              "USD 2.046 menos al mes. Esto muestra que el salario y la salida están "
              "relacionados, pero no demuestra que el salario sea la causa.")
