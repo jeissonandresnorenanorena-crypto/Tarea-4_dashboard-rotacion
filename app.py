@@ -162,13 +162,15 @@ with t4:
     st.header("¿Qué analicé?")
     st.write("La información de 1.470 empleados: edad, área, cargo, salario, experiencia, "
              "distancia a casa y si dejaron o no la empresa.")
-    st.header("¿Qué encontré?")
+    st.header("¿Qué encontramos?")
+    st.write("En nuestra empresa, las personas con más años de experiencia laboral suelen "
+             "ganar salarios más altos. La relación es fuerte: en la escala que usamos para "
+             "medirla, que va de 0 a 1, obtuvimos 0,77. Cuanto más cerca de 1, más claramente "
+             "suben juntas las dos cosas.")
     st.markdown("""
 - Cerca de 16 de cada 100 empleados se fueron.
 - Quienes se fueron ganaban en promedio menos: USD 4.787 frente a USD 6.833.
 - Eran más jóvenes (34 años frente a 38) y llevaban menos tiempo en la empresa.
-- Vivían algo más lejos del trabajo.
-- Las personas con más años de experiencia suelen ganar más.
 """)
     a, b = st.columns(2)
     with a:
@@ -176,20 +178,24 @@ with t4:
     with b:
         grafico_salario(df)
     st.caption("Estos dos gráficos muestran a todos los empleados, sin filtros.")
-    st.header("¿Qué significa?")
+    st.header("¿Cómo se ve en la práctica?")
+    st.write("Si ordenáramos a los empleados por años de experiencia, la mayoría de los que "
+             "están al final de la fila (los más experimentados) también estarían entre los "
+             "mejor pagados. Hay excepciones, pero la tendencia es clara.")
+    st.header("¿Qué significa para la empresa?")
     st.markdown("""
+- Hoy el salario se parece mucho a la trayectoria de cada persona. Eso indica que la experiencia se está reconociendo.
+- Esta relación no prueba que un año más de experiencia produzca un aumento automático. Pueden influir el cargo, el área o la antigüedad en la empresa.
 - La salida de personal tiene costos de selección y capacitación, así que conviene vigilarla.
-- El salario puede estar influyendo, sobre todo en los cargos de entrada, aunque hay que confirmarlo.
 - Los primeros años en la empresa son un momento delicado para conservar a las personas.
-- La distancia puede sumar desgaste a algunos empleados.
-- La experiencia va de la mano con el salario, pero por sí sola no garantiza un aumento.
 """)
-    st.header("¿Qué se recomendaría?")
+    st.header("¿Qué se recomienda?")
     st.markdown("""
-1. Revisar los salarios de entrada y compararlos con los del mercado.
-2. Acompañar a quienes están en sus primeros años, con un plan de crecimiento claro.
-3. Evaluar horarios flexibles o trabajo remoto para quienes viven lejos.
-4. Preguntar a quienes se retiran por qué lo hacen, antes de tomar decisiones grandes.
+1. Revisar los casos que se alejan de la tendencia: personas con mucha experiencia y salario bajo, o con poca experiencia y salario alto.
+2. Usar este dato como punto de partida para revisar la política de aumentos, sin tomarlo como conclusión final.
+3. Revisar los salarios de entrada y compararlos con los del mercado.
+4. Acompañar a quienes están en sus primeros años, con un plan de crecimiento claro.
+5. Evaluar horarios flexibles o trabajo remoto para quienes viven lejos.
 """)
     st.caption("Los datos son ficticios y corresponden a un solo momento: sirven para "
                "orientar preguntas, no para probar causas.")
